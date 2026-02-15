@@ -580,7 +580,10 @@ mod tests {
 
     #[test]
     fn test_browser_preference_deserialize() {
-        let value: BrowserPreference = serde_json::from_str("\"brave\"").unwrap();
+        let value: BrowserPreference = match serde_json::from_str("\"brave\"") {
+            Ok(value) => value,
+            Err(error) => panic!("failed to deserialize browser preference: {error}"),
+        };
         assert_eq!(value, BrowserPreference::Brave);
     }
 }
